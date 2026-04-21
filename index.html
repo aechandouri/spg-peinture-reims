@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPG — Peinture &amp; Rénovation Reims 51</title>
+<meta name="description" content="SPG Société de Peinture Générale — Peinture, rénovation complète, isolation, parquet, plâtrerie à Reims. Devis gratuit au 07 58 93 79 02.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Epilogue:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#090807;
+  --bg2:#120F0B;
+  --primary:#A86020;
+  --accent:#C87A30;
+  --light:#EDE6DC;
+  --muted:#7A6858;
+  --border:rgba(168,96,32,0.18);
+  --font-display:'Big Shoulders Display',sans-serif;
+  --font-body:'Epilogue',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--light);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,opacity .2s;
+  mix-blend-mode:screen;
+}
+#cursor-glow{
+  position:fixed;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(200,122,48,.12) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+}
+
+#grain,#particles{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;
+}
+#grain{opacity:.045;z-index:2;}
+#particles{z-index:1;opacity:.55;}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 4rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(to bottom,rgba(9,8,7,.9) 0%,transparent 100%);
+  backdrop-filter:blur(8px);
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:1.4rem;letter-spacing:.08em;
+  color:var(--accent);
+}
+.nav-cta{
+  background:var(--primary);color:#fff;
+  padding:.55rem 1.4rem;border-radius:4px;
+  text-decoration:none;font-size:.82rem;
+  font-weight:600;letter-spacing:.06em;
+  transition:background .2s,transform .15s;
+}
+.nav-cta:hover{background:var(--accent);transform:translateY(-1px);}
+
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 4rem 4rem;
+  overflow:hidden;z-index:3;
+}
+.hero-left{flex:1;max-width:660px;position:relative;z-index:5;}
+.hero-eyebrow{
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:28px;height:1px;background:var(--accent);
+}
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(3.2rem,7vw,6rem);
+  font-weight:900;line-height:.95;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+  margin-bottom:1.8rem;
+}
+h1 em{
+  font-style:normal;
+  -webkit-text-stroke:1px var(--accent);
+  color:transparent;
+}
+.hero-sub{
+  font-size:1rem;line-height:1.7;
+  color:rgba(237,230,220,.65);
+  max-width:480px;margin-bottom:2.4rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--primary);color:#fff;
+  padding:.8rem 2rem;border-radius:4px;
+  text-decoration:none;font-size:.88rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 0 0 0 rgba(200,122,48,0);
+}
+.btn-primary:hover{
+  background:var(--accent);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(200,122,48,.35);
+}
+.btn-ghost{
+  border:1px solid var(--border);color:var(--light);
+  padding:.8rem 2rem;border-radius:4px;
+  text-decoration:none;font-size:.88rem;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+.hero-deco{
+  position:absolute;right:-2rem;top:50%;
+  transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:flex-end;
+  gap:.3rem;z-index:4;pointer-events:none;
+  user-select:none;
+}
+.deco-word{
+  font-family:var(--font-display);
+  font-weight:900;text-transform:uppercase;
+  -webkit-text-stroke:1px rgba(168,96,32,.2);
+  color:transparent;
+  line-height:.9;letter-spacing:-.02em;
+}
+.deco-word:nth-child(1){font-size:clamp(4.5rem,10vw,9rem);}
+.deco-word:nth-child(2){font-size:clamp(3.5rem,8vw,7.5rem);margin-right:2rem;}
+.deco-word:nth-child(3){
+  font-size:clamp(7rem,14vw,13rem);
+  -webkit-text-stroke:1px rgba(168,96,32,.12);
+}
+
+.stat-cards{
+  display:flex;gap:1rem;margin-top:3rem;flex-wrap:wrap;
+}
+.stat-card{
+  border:1px solid var(--border);
+  border-radius:6px;padding:1rem 1.4rem;
+  min-width:130px;flex:1;
+  background:rgba(18,15,11,.6);
+  backdrop-filter:blur(6px);
+  transition:border-color .3s,transform .2s;
+  animation:borderPulse 4s ease-in-out infinite;
+  position:relative;overflow:hidden;
+}
+.stat-card:nth-child(2){animation-delay:1.3s;}
+.stat-card:nth-child(3){animation-delay:2.6s;}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+@keyframes borderPulse{
+  0%,100%{border-color:rgba(168,96,32,.18);}
+  50%{border-color:rgba(200,122,48,.55);}
+}
+.stat-val{
+  font-family:var(--font-display);font-size:1.9rem;
+  font-weight:900;color:var(--accent);
+  display:block;letter-spacing:.04em;
+  position:relative;overflow:hidden;
+}
+.stat-val::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(200,122,48,.25),transparent);
+  animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{0%{left:-100%;}100%{left:200%;}}
+.stat-label{
+  font-size:.7rem;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--muted);
+  margin-top:.2rem;display:block;
+}
+
+section{position:relative;z-index:3;}
+.section-pad{padding:6rem 4rem;}
+.section-label{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.8rem;display:block;
+}
+h2{
+  font-family:var(--font-display);font-size:clamp(2rem,5vw,3.8rem);
+  font-weight:900;text-transform:uppercase;line-height:.95;
+  letter-spacing:-.01em;margin-bottom:1.6rem;
+}
+h2 em{
+  font-style:normal;
+  -webkit-text-stroke:1px var(--accent);color:transparent;
+}
+.section-sub{
+  color:rgba(237,230,220,.55);font-size:.95rem;
+  max-width:520px;line-height:1.75;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.2rem;margin-top:3rem;
+}
+.service-card{
+  border:1px solid var(--border);border-radius:8px;
+  padding:1.6rem;background:rgba(18,15,11,.5);
+  transition:border-color .25s,transform .2s,background .25s;
+  transform-style:preserve-3d;perspective:600px;
+}
+.service-card:hover{
+  border-color:var(--accent);transform:translateY(-4px);
+  background:rgba(18,15,11,.8);
+}
+.service-icon{font-size:1.8rem;margin-bottom:.9rem;display:block;}
+.service-title{
+  font-family:var(--font-display);font-size:1.15rem;
+  font-weight:900;text-transform:uppercase;
+  letter-spacing:.05em;margin-bottom:.5rem;color:var(--light);
+}
+.service-desc{font-size:.82rem;color:rgba(237,230,220,.55);line-height:1.65;}
+
+.signature-section{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.signature-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+}
+.sig-block{
+  padding:3.5rem 2.5rem;
+  border-right:1px solid var(--border);
+  text-align:center;
+  transition:background .25s;
+}
+.sig-block:last-child{border-right:none;}
+.sig-block:hover{background:rgba(168,96,32,.04);}
+.sig-word{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--accent);
+  display:block;margin-bottom:.5rem;
+}
+.sig-desc{
+  font-size:.8rem;color:rgba(237,230,220,.5);
+  letter-spacing:.08em;text-transform:uppercase;line-height:1.5;
+}
+
+.etapes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:2.5rem;margin-top:3rem;counter-reset:etape;
+}
+.etape-card{position:relative;padding-top:3.5rem;}
+.etape-card::before{
+  counter-increment:etape;
+  content:counter(etape,'0'counter(etape));
+  position:absolute;top:0;left:0;
+  font-family:var(--font-display);
+  font-size:3.5rem;font-weight:900;
+  -webkit-text-stroke:1px rgba(168,96,32,.25);
+  color:transparent;line-height:1;
+}
+.etape-title{
+  font-family:var(--font-display);font-size:1.1rem;
+  font-weight:900;text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:.5rem;color:var(--light);
+}
+.etape-desc{font-size:.82rem;color:rgba(237,230,220,.5);line-height:1.65;}
+
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.review-card{
+  border:1px solid var(--border);border-radius:8px;
+  padding:1.8rem;background:rgba(18,15,11,.5);
+  transition:border-color .25s,transform .2s;
+  transform-style:preserve-3d;perspective:600px;
+}
+.review-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.review-stars{color:var(--accent);font-size:1rem;letter-spacing:.08em;margin-bottom:.8rem;}
+.review-text{
+  font-size:.88rem;line-height:1.75;
+  color:rgba(237,230,220,.75);
+  font-style:italic;margin-bottom:1rem;
+}
+.review-author{
+  font-size:.75rem;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted);font-style:normal;
+}
+
+.reviews-carousel{display:none;}
+.carousel-track-wrap{overflow:hidden;}
+.carousel-track{display:flex;transition:transform .4s ease;}
+.carousel-slide{min-width:100%;flex-shrink:0;}
+.carousel-nav{
+  display:flex;gap:.8rem;margin-top:1.2rem;
+  justify-content:center;align-items:center;
+}
+.carousel-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--light);width:36px;height:36px;border-radius:50%;
+  cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,background .2s;
+}
+.carousel-btn:hover{border-color:var(--accent);background:rgba(168,96,32,.1);}
+
+.maps-section{padding:0 4rem 6rem;position:relative;z-index:3;}
+.maps-wrap{
+  border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;height:380px;
+  filter:grayscale(.6) contrast(1.05);
+  transition:filter .3s;
+}
+.maps-wrap:hover{filter:grayscale(.2) contrast(1.05);}
+.maps-wrap iframe{width:100%;height:100%;border:0;display:block;}
+
+.contact-band{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:5rem 4rem;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:2rem;
+  position:relative;z-index:3;
+}
+.contact-tagline{
+  font-family:var(--font-display);
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900;text-transform:uppercase;
+  line-height:1;letter-spacing:-.01em;
+}
+.contact-tagline em{font-style:normal;color:var(--accent);}
+.contact-actions{display:flex;gap:1rem;flex-direction:column;align-items:flex-end;}
+.contact-phone{
+  font-family:var(--font-display);font-size:1.6rem;
+  font-weight:900;color:var(--accent);
+  letter-spacing:.04em;text-decoration:none;
+}
+.contact-phone:hover{color:var(--light);}
+.contact-addr{
+  font-size:.75rem;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;text-align:right;
+}
+
+footer{
+  padding:2rem 4rem;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.72rem;color:var(--muted);
+  letter-spacing:.06em;
+  position:relative;z-index:3;
+}
+
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.fade-up.visible{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .hero{padding:6rem 1.5rem 3rem;}
+  .hero-deco{display:none;}
+  .section-pad{padding:4rem 1.5rem;}
+  .reviews-grid{display:none;}
+  .reviews-carousel{display:block;}
+  .signature-grid{grid-template-columns:1fr;}
+  .sig-block{border-right:none;border-bottom:1px solid var(--border);}
+  .sig-block:last-child{border-bottom:none;}
+  .contact-band{grid-template-columns:1fr;padding:3rem 1.5rem;}
+  .contact-actions{align-items:flex-start;}
+  .contact-addr{text-align:left;}
+  .maps-section{padding:0 1.5rem 4rem;}
+  footer{padding:1.5rem;flex-direction:column;gap:.5rem;text-align:center;}
+}
+@media(max-width:600px){
+  h1{font-size:2.6rem;}
+  .stat-cards{flex-direction:column;}
+  .etapes-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="grain"></canvas>
+<canvas id="particles"></canvas>
+<div id="cursor"></div>
+<div id="cursor-glow"></div>
+
+<nav>
+  <div class="nav-logo">SPG — 51</div>
+  <a href="tel:0758937902" class="nav-cta">07 58 93 79 02</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Peinture &amp; Rénovation — Reims (51)</div>
+    <h1>Peinture &amp;<br><em>Rénovation</em><br>à REIMS</h1>
+    <p class="hero-sub">
+      Peinture intérieure et extérieure, isolation, parquet, plâtrerie, carreaux de ciment — Mohamed Ali prend en charge l'intégralité de vos travaux, de A à Z.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:0758937902" class="btn-primary">Devis gratuit</a>
+      <a href="#prestations" class="btn-ghost">Nos prestations</a>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card fade-up">
+        <span class="stat-val">200m²</span>
+        <span class="stat-label">Chantier complet</span>
+      </div>
+      <div class="stat-card fade-up">
+        <span class="stat-val">Multi</span>
+        <span class="stat-label">Corps de métier</span>
+      </div>
+      <div class="stat-card fade-up">
+        <span class="stat-val" data-scramble="REIMS">REIMS</span>
+        <span class="stat-label">Marne — 51</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-deco" aria-hidden="true">
+    <span class="deco-word">RÉNOVATION</span>
+    <span class="deco-word">PEINTURE</span>
+    <span class="deco-word">51</span>
+  </div>
+</section>
+
+<section class="section-pad" id="prestations">
+  <span class="section-label fade-up">Prestations</span>
+  <h2 class="fade-up">Tous vos <em>travaux</em>,<br>un seul artisan</h2>
+  <p class="section-sub fade-up">De la peinture à la rénovation complète — SPG coordonne chaque corps de métier pour un chantier fluide et soigné.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">🖌️</span>
+      <div class="service-title">Peinture intérieure</div>
+      <p class="service-desc">Plafonds, murs, boiseries — finitions soignées et délais tenus.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🏠</span>
+      <div class="service-title">Peinture extérieure</div>
+      <p class="service-desc">Façades, volets, ferronneries — protection durable et résultat impeccable.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🔨</span>
+      <div class="service-title">Rénovation complète</div>
+      <p class="service-desc">Maison de A à Z : plâtre, ciment, sols, cuisine — un seul interlocuteur.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🧱</span>
+      <div class="service-title">Plâtrerie &amp; Enduit</div>
+      <p class="service-desc">Doublage, enduit de finition, rebouchage — surfaces prêtes à la perfection.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🪵</span>
+      <div class="service-title">Parquet &amp; Sols</div>
+      <p class="service-desc">Parquet, carreaux de ciment, carrelage — tous types de revêtements de sol.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🌡️</span>
+      <div class="service-title">Isolation</div>
+      <p class="service-desc">Combles, murs, planchers — économies d'énergie et confort thermique garanti.</p>
+    </div>
+  </div>
+</section>
+
+<section class="signature-section">
+  <div class="section-pad" style="padding-top:0;padding-bottom:0;">
+    <div class="signature-grid">
+      <div class="sig-block fade-up">
+        <span class="sig-word">FIABLE</span>
+        <p class="sig-desc">Chantiers livrés dans les délais,<br>engagements toujours tenus</p>
+      </div>
+      <div class="sig-block fade-up">
+        <span class="sig-word">SOIGNÉ</span>
+        <p class="sig-desc">Finitions au détail,<br>travail propre et minutieux</p>
+      </div>
+      <div class="sig-block fade-up">
+        <span class="sig-word">POLYVALENT</span>
+        <p class="sig-desc">Tous corps de métier maîtrisés,<br>coordination incluse</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="process">
+  <span class="section-label fade-up">Comment ça se passe</span>
+  <h2 class="fade-up"><em>4 étapes</em><br>pour votre chantier</h2>
+  <div class="etapes-grid">
+    <div class="etape-card fade-up">
+      <div class="etape-title">Devis gratuit</div>
+      <p class="etape-desc">Visite sur place, écoute de vos besoins, devis détaillé sans engagement sous 48h.</p>
+    </div>
+    <div class="etape-card fade-up">
+      <div class="etape-title">Planification</div>
+      <p class="etape-desc">Organisation des corps de métier, planning clair, coordination complète du chantier.</p>
+    </div>
+    <div class="etape-card fade-up">
+      <div class="etape-title">Réalisation</div>
+      <p class="etape-desc">Travaux soignés, chantier propre, respect de votre espace et de votre quotidien.</p>
+    </div>
+    <div class="etape-card fade-up">
+      <div class="etape-title">Livraison</div>
+      <p class="etape-desc">Contrôle qualité final, bilan avec vous, satisfaction vérifiée avant clôture.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="avis">
+  <span class="section-label fade-up">Avis clients</span>
+  <h2 class="fade-up">Ce que disent<br><em>nos clients</em></h2>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Mohamed a réalisé de A à Z la rénovation complète de notre maison de 200m² — plâtre, ciment, parquet, carreaux de ciment, isolation des combles, cuisine… Fiable, compétences variées, il coordonne parfaitement les chantiers. Je recommande sans hésitation !"</p>
+      <div class="review-author">Manuel Rubio</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Travail soigné. Connaît bien son métier."</p>
+      <div class="review-author">Stephane Senechal</div>
+    </div>
+  </div>
+
+  <div class="reviews-carousel">
+    <div class="carousel-track-wrap">
+      <div class="carousel-track" id="revTrack">
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Mohamed a réalisé de A à Z la rénovation complète de notre maison de 200m² — plâtre, ciment, parquet, carreaux de ciment, isolation des combles, cuisine… Fiable, compétences variées, il coordonne parfaitement les chantiers. Je recommande sans hésitation !"</p>
+            <div class="review-author">Manuel Rubio</div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Travail soigné. Connaît bien son métier."</p>
+            <div class="review-author">Stephane Senechal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-nav">
+      <button class="carousel-btn" id="revPrev">‹</button>
+      <button class="carousel-btn" id="revNext">›</button>
+    </div>
+  </div>
+</section>
+
+<div class="maps-section">
+  <div class="maps-wrap fade-up">
+    <iframe src="https://maps.google.com/maps?q=49.2460213,4.0100796&t=&z=14&output=embed" allowfullscreen loading="lazy"></iframe>
+  </div>
+</div>
+
+<div class="contact-band" id="contact">
+  <div class="contact-tagline fade-up">
+    Un projet ?<br>Appelez <em>Mohamed Ali</em>
+  </div>
+  <div class="contact-actions fade-up">
+    <a href="tel:0758937902" class="contact-phone">07 58 93 79 02</a>
+    <a href="tel:0758937902" class="btn-primary">Devis gratuit</a>
+    <div class="contact-addr">5 Rue Charles de Sèze — 51100 Reims</div>
+  </div>
+</div>
+
+<footer>
+  <span>SPG Société de Peinture Générale — Reims</span>
+  <span>07 58 93 79 02</span>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cursor');
+const glow = document.getElementById('cursor-glow');
+let mx=0,my=0,cx=0,cy=0,gx=0,gy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+function lerp(a,b,t){return a+(b-a)*t;}
+(function tick(){
+  cx=lerp(cx,mx,.18);cy=lerp(cy,my,.18);
+  gx=lerp(gx,mx,.07);gy=lerp(gy,my,.07);
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  glow.style.left=gx+'px';glow.style.top=gy+'px';
+  requestAnimationFrame(tick);
+})();
+document.addEventListener('mousedown',()=>cur.style.transform='translate(-50%,-50%) scale(1.8)');
+document.addEventListener('mouseup',()=>cur.style.transform='translate(-50%,-50%) scale(1)');
+
+// GRAIN
+(function(){
+  const c=document.getElementById('grain'),ctx=c.getContext('2d');
+  let w,h;
+  function resize(){c.width=w=window.innerWidth;c.height=h=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function draw(){
+    const img=ctx.createImageData(w,h);
+    const d=img.data;
+    for(let i=0;i<d.length;i+=4){
+      const v=Math.random()*255|0;
+      d[i]=d[i+1]=d[i+2]=v;d[i+3]=18;
+    }
+    ctx.putImageData(img,0,0);
+  }
+  setInterval(draw,80);
+})();
+
+// PARTICLES — brush strokes (coups de pinceau flottants)
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+  let W,H;
+  function resize(){c.width=W=window.innerWidth;c.height=H=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  const P=[];const N=40;
+  function make(){
+    return{
+      x:Math.random()*W,
+      y:Math.random()*H+H*.1,
+      w:Math.random()*30+8,
+      h:Math.random()*4+1.5,
+      angle:Math.random()*Math.PI,
+      vx:(Math.random()-.5)*.25,
+      vy:-(Math.random()*.35+.08),
+      alpha:Math.random()*.3+.05,
+      rot:(Math.random()-.5)*.006,
+      life:0,
+      maxLife:260+Math.random()*220
+    };
+  }
+  for(let i=0;i<N;i++){const p=make();p.life=Math.random()*p.maxLife;P.push(p);}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    P.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;p.angle+=p.rot;p.life++;
+      const t=p.life/p.maxLife;
+      const a=p.alpha*(t<.15?t/.15:t>.8?(1-t)/.2:1);
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha=a;
+      ctx.fillStyle='rgba(168,96,32,1)';
+      ctx.beginPath();
+      ctx.ellipse(0,0,p.w/2,p.h/2,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+      if(p.life>=p.maxLife||p.y<-20){P[i]=make();}
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// CHAR SCRAMBLE
+(function(){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function scramble(el){
+    const orig=[...el.textContent];
+    let frame=0;const total=20;
+    const iv=setInterval(()=>{
+      el.textContent=orig.map((c,i)=>{
+        if(!/[A-Za-z0-9]/.test(c))return c;
+        if(frame/total>(i/orig.length))return c;
+        return chars[Math.random()*chars.length|0];
+      }).join('');
+      if(++frame>total){el.textContent=orig.join('');clearInterval(iv);}
+    },40);
+  }
+  document.querySelectorAll('[data-scramble]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>scramble(el));
+  });
+  setTimeout(()=>{
+    document.querySelectorAll('[data-scramble]').forEach(el=>scramble(el));
+  },1200);
+})();
+
+// 3D TILT
+document.querySelectorAll('.service-card,.review-card').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(600px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+});
+
+// FADE UP
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+// CAROUSEL
+(function(){
+  const track=document.getElementById('revTrack');
+  if(!track)return;
+  const slides=track.querySelectorAll('.carousel-slide');
+  let idx=0;
+  function go(n){
+    idx=(n+slides.length)%slides.length;
+    track.style.transform=`translateX(-${idx*100}%)`;
+  }
+  document.getElementById('revPrev')?.addEventListener('click',()=>go(idx-1));
+  document.getElementById('revNext')?.addEventListener('click',()=>go(idx+1));
+  setInterval(()=>go(idx+1),5000);
+})();
+</script>
+</body>
+</html>
