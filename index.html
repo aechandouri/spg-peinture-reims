@@ -130,7 +130,7 @@ h1 em{
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
 
 .hero-deco{
-  position:absolute;right:-2rem;top:50%;
+  position:absolute;right:0;top:50%;
   transform:translateY(-50%);
   display:flex;flex-direction:column;align-items:flex-end;
   gap:.3rem;z-index:4;pointer-events:none;
@@ -143,10 +143,10 @@ h1 em{
   color:transparent;
   line-height:.9;letter-spacing:-.02em;
 }
-.deco-word:nth-child(1){font-size:clamp(4.5rem,10vw,9rem);}
-.deco-word:nth-child(2){font-size:clamp(3.5rem,8vw,7.5rem);margin-right:2rem;}
+.deco-word:nth-child(1){font-size:clamp(4rem,9vw,8rem);}
+.deco-word:nth-child(2){font-size:clamp(3rem,7vw,6.5rem);}
 .deco-word:nth-child(3){
-  font-size:clamp(7rem,14vw,13rem);
+  font-size:clamp(6rem,12vw,11rem);
   -webkit-text-stroke:1px rgba(168,96,32,.12);
 }
 
@@ -321,6 +321,55 @@ h2 em{
 }
 .carousel-btn:hover{border-color:var(--accent);background:rgba(168,96,32,.1);}
 
+.form-section{padding:6rem 4rem;background:var(--bg2);border-top:1px solid var(--border);position:relative;z-index:3;}
+.form-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+  max-width:1000px;
+}
+.form-intro .section-label{margin-bottom:1rem;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-grid .full{grid-column:1/-1;}
+.form-field{display:flex;flex-direction:column;gap:.4rem;}
+.form-field label{
+  font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--muted);
+}
+.form-field input,
+.form-field select,
+.form-field textarea{
+  background:rgba(9,8,7,.8);
+  border:1px solid var(--border);
+  border-radius:4px;padding:.75rem 1rem;
+  color:var(--light);font-family:var(--font-body);
+  font-size:.88rem;font-weight:300;
+  transition:border-color .2s,box-shadow .2s;
+  outline:none;
+  -webkit-appearance:none;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(200,122,48,.15);
+}
+.form-field select option{background:var(--bg2);color:var(--light);}
+.form-field textarea{resize:vertical;min-height:100px;}
+.form-submit{
+  grid-column:1/-1;
+  background:var(--primary);color:#fff;
+  padding:.85rem 2rem;border-radius:4px;
+  border:none;font-family:var(--font-body);
+  font-size:.88rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;
+  width:100%;
+}
+.form-submit:hover{
+  background:var(--accent);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(200,122,48,.35);
+}
+
 .maps-section{padding:0 4rem 6rem;position:relative;z-index:3;}
 .maps-wrap{
   border:1px solid var(--border);border-radius:8px;
@@ -384,6 +433,10 @@ footer{
   .contact-actions{align-items:flex-start;}
   .contact-addr{text-align:left;}
   .maps-section{padding:0 1.5rem 4rem;}
+  .form-section{padding:4rem 1.5rem;}
+  .form-wrap{grid-template-columns:1fr;gap:2.5rem;}
+  .form-grid{grid-template-columns:1fr;}
+  .form-grid .full{grid-column:auto;}
   footer{padding:1.5rem;flex-direction:column;gap:.5rem;text-align:center;}
 }
 @media(max-width:600px){
@@ -558,6 +611,44 @@ footer{
       <button class="carousel-btn" id="revPrev">‹</button>
       <button class="carousel-btn" id="revNext">›</button>
     </div>
+  </div>
+</section>
+
+<section class="form-section" id="devis">
+  <div class="form-wrap">
+    <div class="form-intro">
+      <span class="section-label fade-up">Devis gratuit</span>
+      <h2 class="fade-up">Décrivez votre<br><em>projet</em></h2>
+      <p class="section-sub fade-up" style="margin-top:0">Mohamed Ali vous rappelle sous 24h avec une estimation claire, sans engagement.</p>
+    </div>
+    <form class="form-grid" action="mailto:spg-peinture@gmail.com" method="post" enctype="text/plain">
+      <div class="form-field fade-up">
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+      </div>
+      <div class="form-field fade-up">
+        <label for="tel">Téléphone</label>
+        <input type="tel" id="tel" name="tel" placeholder="06 xx xx xx xx" required>
+      </div>
+      <div class="form-field full fade-up">
+        <label for="travaux">Type de travaux</label>
+        <select id="travaux" name="travaux">
+          <option value="">Sélectionnez...</option>
+          <option>Peinture intérieure</option>
+          <option>Peinture extérieure</option>
+          <option>Rénovation complète</option>
+          <option>Plâtrerie / Enduit</option>
+          <option>Parquet / Carrelage</option>
+          <option>Isolation</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-field full fade-up">
+        <label for="message">Décrivez votre projet</label>
+        <textarea id="message" name="message" placeholder="Surface approximative, nature des travaux, délai souhaité..."></textarea>
+      </div>
+      <button type="submit" class="form-submit fade-up">Envoyer ma demande de devis</button>
+    </form>
   </div>
 </section>
 
